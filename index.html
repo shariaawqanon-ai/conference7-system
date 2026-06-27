@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل الإلكتروني - المؤتمر العلمي الدولي السابع</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+
+    <!-- رأس النموذج -->
+    <div class="form-header">
+        <div class="main-title">
+            <i class="fas fa-university"></i> التسجيل الإلكتروني
+        </div>
+        <div class="sub-title">
+            المؤتمر العلمي الدولي <span>السابع</span>
+        </div>
+        <div class="conference-name">
+            <i class="fas fa-gavel"></i> كلية الشريعة والقانون بدمنهور
+        </div>
+        <div style="font-size:0.9rem; color:#2a4a6a; margin-top:5px; font-weight:500;">
+            بالاشتراك مع: كليتي الشريعة والقانون بطنطا وتفهنا الأشراف
+        </div>
+        <div style="font-size:1.05rem; font-weight:700; color:#002d62; margin-top:6px;">
+            "الأمن السيبراني وأهميته في حماية المجتمعات في ضوء الفقه والقانون"
+        </div>
+        <div class="welcome-text">
+            <i class="fas fa-info-circle"></i>
+            أهلاً بالباحثين الكرام، يُرجى استيفاء البيانات التالية بدقة، علمًا بأنه سيتم تسجيل طلبكم بنجاح وفور الإرسال ستصلكم رسالة تأكيد عبر البريد الإلكتروني.
+        </div>
+    </div>
+
+    <!-- بداية الفورم -->
+    <form id="conferenceForm" onsubmit="handleSubmit(event)" enctype="multipart/form-data">
+
+        <!-- القسم الأول: البيانات الأساسية للباحث -->
+        <div class="section-divider"><i class="fas fa-user-graduate"></i> القسم الأول: البيانات الأساسية للباحث</div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-user"></i> الاسم الكامل (باللغة العربية) <span class="required-star">*</span></label>
+                <input type="text" name="الاسم_العربي" class="form-control" placeholder="مثال: أحمد محمد علي حسن" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-user"></i> الاسم الكامل (باللغة الإنجليزية) <span class="required-star">*</span></label>
+                <input type="text" name="الاسم_الإنجليزي" class="form-control" placeholder="Example: Ahmed Mohamed Ali Hassan" required>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-graduation-cap"></i> الدرجة العلمية / التخصص <span class="required-star">*</span></label>
+                <select name="الدرجة_العلمية" id="الدرجة_العلمية" class="form-select" required onchange="toggleOtherField()">
+                    <option value="">-- اختر --</option>
+                    <option value="أستاذ دكتور">أستاذ دكتور</option>
+                    <option value="أستاذ مشارك">أستاذ مشارك</option>
+                    <option value="أستاذ مساعد">أستاذ مساعد</option>
+                    <option value="مدرس">مدرس</option>
+                    <option value="باحث">باحث</option>
+                    <option value="طالب دراسات عليا">طالب دراسات عليا</option>
+                    <option value="أخرى">أخرى (اذكرها)</option>
+                </select>
+                <div id="otherDegreeField" class="other-field">
+                    <input type="text" name="درجة_أخرى" class="form-control" placeholder="الرجاء كتابة الدرجة العلمية">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-building"></i> الجامعة / جهة العمل <span class="required-star">*</span></label>
+                <input type="text" name="جهة_العمل" class="form-control" placeholder="الجامعة أو المؤسسة" required>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-map-marker-alt"></i> الدولة والمدينة <span class="required-star">*</span></label>
+                <input type="text" name="الدولة_المدينة" class="form-control" placeholder="مثال: مصر - القاهرة" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-envelope"></i> البريد الإلكتروني <span class="required-star">*</span></label>
+                <input type="email" name="البريد_الإلكتروني" class="form-control" placeholder="example@domain.com" required>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fab fa-whatsapp"></i> رقم الهاتف (واتساب مع مفتاح الدولة) <span class="required-star">*</span></label>
+                <input type="text" name="رقم_الهاتف" class="form-control" placeholder="مثال: +20123456789" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-history"></i> هل سبق لك المشاركة في مؤتمراتنا من قبل؟</label>
+                <div class="radio-group-custom mt-2">
+                    <label><input type="radio" name="مشاركة_سابقة" value="نعم"> نعم</label>
+                    <label><input type="radio" name="مشاركة_سابقة" value="لا" checked> لا</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الثاني: تفاصيل المشاركة -->
+        <div class="section-divider"><i class="fas fa-pen-fancy"></i> القسم الثاني: تفاصيل المشاركة</div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-user-check"></i> طبيعة الحضور المقترحة <span class="required-star">*</span></label>
+                <select name="طبيعة_الحضور" class="form-select" required>
+                    <option value="">-- اختر --</option>
+                    <option value="حضور فعلي">حضور فعلي بمقر المؤتمر</option>
+                    <option value="أون لاين">أون لاين (Online)</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-tasks"></i> نوع المشاركة في المؤتمر <span class="required-star">*</span></label>
+                <select name="نوع_المشاركة" id="نوع_المشاركة" class="form-select" required onchange="toggleSections()">
+                    <option value="">-- اختر --</option>
+                    <option value="ورقة بحثية">ورقة بحثية</option>
+                    <option value="مستمع">مستمع (حضور واستماع فقط)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- القسم الثالث: تفاصيل البحث العلمي (شرطي) -->
+        <div id="section-research" class="conditional-section">
+            <div class="section-divider-light"><i class="fas fa-microscope"></i> القسم الثالث: تفاصيل البحث العلمي</div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-12">
+                    <label class="form-label"><i class="fas fa-list-ul"></i> المحور البحثي العلمي <span class="required-star">*</span></label>
+                    <select name="المحور_البحثي" class="form-select" required>
+                        <option value="">-- اختر المحور --</option>
+                        <option value="المحور الأول">المحور الأول: الأمن السيبراني في الفقه الإسلامي</option>
+                        <option value="المحور الثاني">المحور الثاني: الجرائم الإلكترونية والعقوبات في القانون</option>
+                        <option value="المحور الثالث">المحور الثالث: حماية البيانات الشخصية في الشريعة والقانون</option>
+                        <option value="المحور الرابع">المحور الرابع: الذكاء الاصطناعي والأحكام الشرعية</option>
+                        <option value="المحور الخامس">المحور الخامس: التعاون الدولي لمكافحة الجريمة السيبرانية</option>
+                        <option value="المحور السادس">المحور السادس: البنية التحتية الرقمية والحماية القانونية</option>
+                        <option value="المحور السابع">المحور السابع: الأمن السيبراني وحقوق الإنسان</option>
+                        <option value="المحور الثامن">المحور الثامن: التحديات المعاصرة للفتوى في الفضاء الإلكتروني</option>
+                        <option value="محور حر">محور حر (أي موضوع آخر خارج المحاور)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-heading"></i> عنوان البحث (باللغة العربية) <span class="required-star">*</span></label>
+                    <input type="text" name="عنوان_البحث_عربي" class="form-control" placeholder="عنوان البحث بالعربية" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-heading"></i> عنوان البحث (باللغة الإنجليزية) <span class="required-star">*</span></label>
+                    <input type="text" name="عنوان_البحث_إنجليزي" class="form-control" placeholder="Research Title in English" required>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-align-left"></i> ملخص البحث بالعربية <span class="required-star">*</span></label>
+                    <textarea name="ملخص_عربي" class="form-control" rows="3" placeholder="ملخص البحث باللغة العربية (حد أقصى 150 كلمة)" required maxlength="150"></textarea>
+                    <span class="text-muted-small"><i class="far fa-clock"></i> الحد الأقصى 150 كلمة</span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-align-left"></i> ملخص البحث بالإنجليزية <span class="required-star">*</span></label>
+                    <textarea name="ملخص_إنجليزي" class="form-control" rows="3" placeholder="Abstract in English (max 150 words)" required maxlength="150"></textarea>
+                    <span class="text-muted-small"><i class="far fa-clock"></i> Maximum 150 words</span>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-tags"></i> الكلمات المفتاحية (عربي وإنجليزي) <span class="required-star">*</span></label>
+                    <input type="text" name="الكلمات_المفتاحية" class="form-control" placeholder="مثال: أمن سيبراني، فقه، قانون" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label"><i class="fas fa-language"></i> لغة تقديم البحث وإلقائه <span class="required-star">*</span></label>
+                    <select name="لغة_التقديم" class="form-select" required>
+                        <option value="">-- اختر --</option>
+                        <option value="اللغة العربية">اللغة العربية</option>
+                        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                        <option value="ثنائي">ثنائي (عربي/إنجليزي)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+                <div class="col-md-12">
+                    <label class="form-label"><i class="fas fa-file-upload"></i> رفع ملف البحث العلمي كاملاً <span class="required-star">*</span></label>
+                    <div class="file-upload-wrapper">
+                        <input type="file"
+       id="researchFile"
+       name="ملف_البحث"
+       class="form-control"
+       accept=".pdf,.doc,.docx"
+       required>
+                    </div>
+                    <span class="text-muted-small"><i class="fas fa-info-circle"></i> الصيغ المدعومة: Word, PDF - الحد الأقصى 10 ميجابايت</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم الرابع: تأكيد السداد الإداري -->
+        <div class="section-divider"><i class="fas fa-credit-card"></i> القسم الرابع: تأكيد السداد الإداري (إنستا باي)</div>
+
+        <div class="payment-info mb-3">
+            <i class="fas fa-info-circle" style="color:#c9a84c;"></i>
+            يرجى تحويل الرسوم عبر تطبيق <strong>إنستا باي</strong> إلى الرقم: <strong>01226375265</strong>، ورفع لقطة شاشة واضحة لإثبات التحويل.
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-12">
+                <label class="form-label"><i class="fas fa-receipt"></i> إيصال تحويل الرسوم <span class="required-star">*</span></label>
+                <div class="file-upload-wrapper">
+                <input type="file"
+       id="receiptFile"
+       name="إيصال_التحويل"
+       class="form-control"
+       accept=".pdf,.jpg,.jpeg,.png"
+       required>
+                </div>
+                <span class="text-muted-small"><i class="fas fa-info-circle"></i> الصيغ المدعومة: PDF, JPG, PNG</span>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-2">
+            <div class="col-md-6">
+                <label class="form-label"><i class="fas fa-certificate"></i> هل تحتاج إلى شهادة مشاركة موثقة؟</label>
+                <div class="radio-group-custom mt-2">
+                    <label><input type="radio" name="شهادة_مشاركة" value="نعم"> نعم</label>
+                    <label><input type="radio" name="شهادة_مشاركة" value="لا" checked> لا</label>
+                </div>
+            </div>
+            <div class="col-md-6 d-flex align-items-center">
+                <label class="form-label mb-0"><i class="fas fa-check-circle"></i> الإقرار والتعهد <span class="required-star">*</span></label>
+                <div class="me-3">
+                    <input type="checkbox" name="الإقرار" class="checkbox-custom" required>
+                    <span style="font-size:0.9rem;">أوافق على شروط النشر والأخلاقيات البحثية</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- زر الإرسال -->
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> إرسال الطلب
+        </button>
+
+        <!-- رسالة النجاح -->
+        <div id="successMsg" style="display:none; margin-top:20px; background:linear-gradient(135deg,#e8f5e9,#f0fff4); border:2px solid #2e7d32; border-radius:16px; padding:25px; text-align:center;">
+            <div style="font-size:3rem; margin-bottom:10px;">🎉</div>
+            <h3 style="color:#1b5e20; margin:0 0 10px;">تم إرسال طلبك بنجاح!</h3>
+            <p style="color:#2e7d32; margin:0 0 15px;">سيصلك إيميل تأكيد خلال دقائق على بريدك الإلكتروني</p>
+            <div id="whatsappBtn" style="display:none; margin-top:15px; background:#fff; border-radius:12px; padding:18px; border:1px dashed #25D366;">
+                <p style="color:#1a3a1a; font-size:0.95rem; margin:0 0 12px;">
+                    <strong>خطوة أخيرة 👇</strong><br>
+                    اضغط الزرار عشان تبعت تأكيد التسجيل للدكتور المنظم على واتساب
+                </p>
+                <a id="whatsappLink" href="#" target="_blank"
+                   style="display:inline-block; background:#25D366; color:#fff; padding:14px 32px; border-radius:50px; text-decoration:none; font-weight:700; font-size:1.05rem; box-shadow:0 4px 15px rgba(37,211,102,0.4);">
+                    <i class="fab fa-whatsapp"></i> أرسل تأكيدك على واتساب
+                </a>
+                <p style="color:#888; font-size:0.8rem; margin:10px 0 0;">الرسالة جاهزة — بس اضغط إرسال</p>
+            </div>
+        </div>
+
+        <!-- رسالة الخطأ -->
+        <div id="errorMsg" style="display:none; margin-top:15px; background:#ffebee; border:2px solid #c62828; border-radius:12px; padding:18px; text-align:center; color:#b71c1c;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>حدث خطأ أثناء الإرسال!</strong><br>
+            <span id="errorText">يرجى المحاولة مرة أخرى أو التواصل مع الإدارة.</span>
+        </div>
+
+        <!-- تذييل -->
+        <div class="form-footer">
+            <i class="fas fa-check-circle" style="color:#c9a84c;"></i>
+            سيصلك <strong>رقم مرجعي فوري</strong> على بريدك الإلكتروني
+
+            <div class="contact-info">
+                <i class="fas fa-phone-alt"></i>
+                <i class="fab fa-whatsapp" style="color:#25D366;"></i>
+                للتواصل مع إدارة المؤتمر
+                <span style="font-weight:700; color:#002d62; margin:0 5px;">د. يوسف خليل</span>
+                <span class="phone-number">01004384293</span>
+            </div>
+
+            <span style="font-size:0.8rem; color:#8a9aa8; display:block; margin-top:8px;">
+                كلية الشريعة والقانون بدمنهور - جامعة الأزهر الشريف
+            </span>
+        </div>
+
+    </form>
+</div>
+
+<script src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
